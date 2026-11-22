@@ -3,192 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hulaim — Designer &amp; Developer</title>
-<meta name="description" content="Hulaim is an independent designer and developer making websites, motion and small web tools.">
+<title>Zuhal — Designer &amp; Developer</title>
+<meta name="description" content="Zuhal is an independent designer and developer making websites, motion and small web tools.">
 <link rel="icon" href="images/Zuhal.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
-<style>
-/* ===================== TOKENS & BASE ===================== */
-:root{
-  --sand:#d2c8b2;
-  --ink:#476752;
-  --line:rgba(71,103,82,.35);
-  --serif:'Instrument Serif',Georgia,serif;
-  --mono:'DM Mono',ui-monospace,Menlo,monospace;
-  --pad:clamp(1rem,3.2vw,2.75rem);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--sand)}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-.lenis.lenis-stopped{overflow:hidden}
-body{background:var(--sand);color:var(--ink);font:400 .875rem/1.65 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body.is-locked{overflow:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
-ul{list-style:none}
-[hidden]{display:none!important}
-:focus-visible{outline:2px solid currentColor;outline-offset:5px}
-.skip{position:fixed;left:var(--pad);top:-4rem;z-index:300;background:var(--ink);color:var(--sand);padding:.6rem 1rem}
-.skip:focus{top:var(--pad)}
-.mask{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-.mask>span{display:inline-block;will-change:transform}
-.art{display:block;width:100%;height:100%}
-.art--img{object-fit:cover}
-.art .a{fill:var(--ink)}.art .b{fill:var(--sand)}.art .s{fill:none;stroke:var(--sand);stroke-width:2}.art .t{fill:var(--ink)}
-
-/* ===================== CUSTOM CURSOR ===================== */
-.cursor{position:fixed;left:0;top:0;z-index:400;pointer-events:none;display:none}
-body.has-cursor .cursor{display:block}
-body.has-cursor,body.has-cursor a,body.has-cursor button{cursor:none}
-.cursor i{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);border:1px solid var(--ink);display:grid;place-items:center;font:500 .7rem/1 var(--mono);color:var(--sand);transition:width .35s,height .35s,margin .35s,background .25s,border-color .25s,color .25s}
-.cursor[data-state="link"] i{width:46px;height:46px;margin:-23px 0 0 -23px;background:transparent}
-.cursor[data-state="view"] i,.cursor[data-state="drag"] i{width:88px;height:88px;margin:-44px 0 0 -44px}
-.cursor.on-ink i{background:var(--sand);border-color:var(--sand);color:var(--ink)}
-.cursor.on-ink[data-state="link"] i{background:transparent}
-
-/* ===================== LOADER ===================== */
-#loader{position:fixed;inset:0;z-index:500;background:var(--ink);color:var(--sand);display:flex;align-items:flex-end;justify-content:space-between;padding:var(--pad)}
-.loader__word{font:400 clamp(4rem,19vw,17rem)/.85 var(--serif);letter-spacing:-.05em;display:flex}
-.loader__word .mask{padding-right:.01em}
-.loader__count{font-size:.8rem;position:absolute;top:var(--pad);right:var(--pad)}
-
-/* ===================== HEADER & NAV ===================== */
-.site-header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.1rem var(--pad);transition:color .3s}
-.site-header.is-ink{color:var(--sand)}
-.logo{font:400 1.7rem/1 var(--serif);letter-spacing:-.03em}
-.nav{display:none;gap:2.2rem}
-.nav a{position:relative;padding:.2rem 0}
-.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s}
-.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
-.menu-btn{padding:.5rem 0;position:relative;z-index:160}
-@media(min-width:800px){.nav{display:flex}.menu-btn{display:none}}
-
-/* ===================== MOBILE MENU ===================== */
-#menu{position:fixed;inset:0;z-index:90;background:var(--ink);color:var(--sand);display:flex;flex-direction:column;justify-content:flex-end;padding:var(--pad);clip-path:inset(0 0 100% 0)}
-.menu__list li{border-top:1px solid rgba(210,200,178,.3);overflow:hidden}
-.menu__list a{display:flex;justify-content:space-between;align-items:baseline;font:400 clamp(3rem,15vw,6rem)/1.1 var(--serif);letter-spacing:-.04em;padding:.1em 0}
-.menu__list small{font:400 .75rem var(--mono);letter-spacing:0}
-.menu__foot{display:flex;justify-content:space-between;margin-top:1.5rem;font-size:.8rem}
-
-/* ===================== HERO ===================== */
-#hero{position:relative;min-height:100svh;overflow:hidden}
-.hero__time{position:absolute;left:var(--pad);top:22vh;display:flex;flex-direction:column}
-.hero__time b{font-weight:500;font-size:1.6rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.hero__intro{position:absolute;right:var(--pad);top:44vh;width:min(27ch,62vw)}
-.hero__orb{position:absolute;right:-16vw;top:8vh;width:min(62vw,52rem);aspect-ratio:1;pointer-events:none}
-.hero__word{position:absolute;left:-.025em;bottom:-.1em;font:400 30vw/.82 var(--serif);letter-spacing:-.06em;display:flex;white-space:nowrap}
-.hero__word .mask{padding-top:.04em}
-.hero__cue{position:absolute;right:var(--pad);bottom:var(--pad);display:flex;flex-direction:column;align-items:center;gap:.7rem;font-size:.75rem;writing-mode:vertical-rl}
-.hero__cue i{display:block;width:1px;height:4.5rem;background:var(--line);position:relative;overflow:hidden}
-.hero__cue i::after{content:"";position:absolute;inset:0;background:var(--ink);animation:cue 2s cubic-bezier(.7,0,.3,1) infinite}
-@keyframes cue{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
-
-/* ===================== SELECTED WORK ===================== */
-#work{padding:18vh var(--pad) 14vh}
-.work__head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6vh}
-.work__head h2,.about__label,.svc__title,.contact__label{font:400 clamp(2.6rem,6vw,5.5rem)/.95 var(--serif);letter-spacing:-.04em}
-.work__row{width:100%;display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;align-items:baseline;border-top:1px solid var(--line);padding:1.4rem 0;transition:opacity .4s}
-.work__list li:last-child{border-bottom:1px solid var(--line)}
-.work__yr{font-size:.8rem}
-.work__t{font:400 clamp(2.4rem,8vw,7.5rem)/1 var(--serif);letter-spacing:-.05em;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.work__r{display:none;font-size:.8rem;text-align:right}
-@media(min-width:800px){
-  .work__row{grid-template-columns:5rem 1fr 15rem}
-  .work__r{display:block}
-  .work__list li:nth-child(even) .work__t{padding-left:14vw}
-}
-@media(hover:hover){
-  .work__list:hover .work__row:not(:hover):not(:focus-visible){opacity:.25}
-  .work__row:hover .work__t,.work__row:focus-visible .work__t{transform:translateX(1.6vw);font-style:italic}
-}
-.preview{position:fixed;left:0;top:0;width:clamp(13rem,20vw,19rem);aspect-ratio:4/5;z-index:60;pointer-events:none;opacity:0;visibility:hidden;overflow:hidden;border:1px solid var(--ink);transition:opacity .35s,visibility .35s;will-change:transform}
-.preview.is-on{opacity:1;visibility:visible}
-
-/* ===================== CASE-STUDY OVERLAY ===================== */
-#case{position:fixed;inset:0;z-index:200;background:var(--sand)}
-.case__bar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1.1rem var(--pad);background:var(--sand);border-bottom:1px solid var(--line)}
-.case__scroll{height:100%;overflow-y:auto;padding-top:4rem;overscroll-behavior:contain}
-.case__head{padding:8vh var(--pad) 5vh}
-.case__meta{margin-bottom:1.2rem}
-#case-title{font:400 clamp(3.4rem,15vw,15rem)/.85 var(--serif);letter-spacing:-.06em;margin-left:-.03em}
-.case__hero{margin:0 var(--pad) 0 22vw;height:min(80vh,56rem);overflow:hidden;border:1px solid var(--ink)}
-.case__hero .art{height:125%}
-.case__body{display:grid;gap:2.5rem;padding:10vh var(--pad);max-width:78rem}
-.case__facts{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 1rem}
-.case__facts dt{font-size:.75rem;opacity:.75}
-.case__facts dd{font:400 1.5rem/1.15 var(--serif);letter-spacing:-.02em}
-.case__text{font:400 clamp(1.5rem,3vw,2.6rem)/1.15 var(--serif);letter-spacing:-.02em}
-@media(min-width:900px){.case__body{grid-template-columns:20rem 1fr;margin-left:22vw}}
-.case__strip{display:flex;gap:1rem;overflow-x:auto;padding:0 var(--pad) 8vh;scrollbar-width:none;user-select:none}
-.case__strip::-webkit-scrollbar{display:none}
-.case__strip>div{flex:0 0 min(85vw,40rem);aspect-ratio:16/10;border:1px solid var(--ink);overflow:hidden;pointer-events:none}
-.case__next{display:flex;justify-content:space-between;align-items:baseline;width:100%;padding:3rem var(--pad);background:var(--ink);color:var(--sand)}
-.case__next b{font:400 clamp(2.4rem,8vw,7rem)/1 var(--serif);letter-spacing:-.05em}
-
-/* ===================== ABOUT ===================== */
-#about{position:relative;padding:16vh var(--pad) 20vh;overflow:hidden}
-.about__grid{display:grid;gap:2rem}
-.about__text{font:400 clamp(2rem,5.4vw,5.4rem)/1.04 var(--serif);letter-spacing:-.035em;max-width:17em}
-.about__text .aw{opacity:.16;display:inline-block;margin-right:.22em}
-.about__note{max-width:30ch;margin-top:3rem}
-.about__shape{position:absolute;left:-14vw;bottom:-12vw;width:min(46vw,38rem);aspect-ratio:1;pointer-events:none;opacity:.9}
-@media(min-width:900px){
-  .about__grid{grid-template-columns:1fr 5fr}
-  .about__note{margin-left:auto;margin-right:6vw}
-}
-
-/* ===================== MARQUEE ===================== */
-#marquee{position:relative;z-index:2;margin:-3vh -4vw 3vh;padding:1.1rem 0;background:var(--ink);color:var(--sand);transform:rotate(-2deg);overflow:hidden}
-.marquee__track{display:flex;width:max-content;animation:marquee 34s linear infinite}
-.marquee__group{display:flex;align-items:center;gap:2.5rem;padding-right:2.5rem;font:italic 400 clamp(2.4rem,6.5vw,6rem)/1.1 var(--serif);letter-spacing:-.04em;white-space:nowrap}
-.marquee__dot{width:.42em;height:.42em;border:1px solid currentColor;border-radius:50%}
-@keyframes marquee{to{transform:translateX(-50%)}}
-
-/* ===================== SERVICES / CAPABILITIES ===================== */
-#services{padding:14vh var(--pad) 18vh;display:grid;gap:3rem}
-.svc__title{align-self:start}
-.svc__row{border-top:1px solid var(--line)}
-.svc__list li:last-child{border-bottom:1px solid var(--line)}
-.svc__btn{width:100%;display:grid;grid-template-columns:3rem 1fr 2rem;align-items:center;gap:1rem;padding:1.5rem 0}
-.svc__name{font:400 clamp(1.9rem,4vw,3.6rem)/1.05 var(--serif);letter-spacing:-.04em;transition:transform .4s}
-.svc__btn:hover .svc__name{transform:translateX(.6rem)}
-.svc__plus{position:relative;width:1.2rem;height:1.2rem;justify-self:end}
-.svc__plus::before,.svc__plus::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .4s}
-.svc__plus::after{transform:rotate(90deg)}
-.svc__btn[aria-expanded="true"] .svc__plus::after{transform:rotate(0)}
-.svc__panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1)}
-.svc__btn[aria-expanded="true"]+.svc__panel{grid-template-rows:1fr}
-.svc__inner{overflow:hidden;padding-left:4rem}
-.svc__inner p{max-width:46ch;margin-bottom:1rem}
-.svc__tags{display:flex;flex-wrap:wrap;gap:.5rem;padding-bottom:1.8rem}
-.svc__tags li{border:1px solid var(--ink);padding:.1rem .8rem;border-radius:2rem;font-size:.78rem}
-@media(min-width:900px){#services{grid-template-columns:4fr 8fr;gap:4rem}.svc__title{position:sticky;top:18vh}}
-
-/* ===================== CONTACT & FOOTER ===================== */
-#contact{background:var(--ink);color:var(--sand);padding:16vh var(--pad) 2rem;position:relative;overflow:hidden}
-.contact__label{display:block;margin-bottom:6vh}
-.contact__mail{display:inline-block;font:400 clamp(2.2rem,10.4vw,11rem)/1 var(--serif);letter-spacing:-.05em;margin-left:-.04em;position:relative}
-.contact__mail::after{content:"";position:absolute;left:.04em;right:0;bottom:.04em;height:2px;background:var(--sand);transform:scaleX(.0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.contact__mail:hover::after,.contact__mail:focus-visible::after{transform:scaleX(1)}
-.contact__info{display:grid;gap:2rem;margin-top:10vh;padding-top:1.5rem;border-top:1px solid rgba(210,200,178,.35)}
-.contact__info h3{font-weight:400;opacity:.7;font-size:.78rem}
-.footer__social{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
-.footer__social a{display:inline-block;padding:.1rem 0;border-bottom:1px solid transparent}
-.footer__social a:hover{border-color:var(--sand)}
-.footer__base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:8vh;font-size:.78rem}
-@media(min-width:800px){.contact__info{grid-template-columns:repeat(3,1fr)}}
-
-/* ===================== REDUCED MOTION ===================== */
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-  .marquee__track{transform:none}
-  .hero__cue i::after{transform:none}
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -215,7 +37,7 @@ body.has-cursor,body.has-cursor a,body.has-cursor button{cursor:none}
 <div id="page">
 <!-- ===================== HEADER ===================== -->
 <header class="site-header">
-  <a class="logo" href="#hero" data-scroll aria-label="Hulaim, back to top">Hulaim</a>
+  <a class="logo" href="#hero" data-scroll aria-label="Zuhal, back to top">Zuhal</a>
   <nav class="nav" aria-label="Primary">
     <a href="#work" data-scroll>Work</a>
     <a href="#about" data-scroll>About</a>
@@ -228,16 +50,36 @@ body.has-cursor,body.has-cursor a,body.has-cursor button{cursor:none}
 <main id="main">
 <!-- ===================== HERO ===================== -->
 <section id="hero" aria-label="Introduction">
-  <svg class="hero__orb" viewBox="0 0 400 400" aria-hidden="true" data-parallax-rotate>
-    <g fill="none" stroke="#476752" stroke-width="1">
-      <circle cx="200" cy="200" r="198"/><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="102"/><circle cx="200" cy="200" r="54"/>
-      <path d="M200 2V398M2 200H398" opacity=".5"/>
+  <svg class="hero__orb" viewBox="0 0 400 400" aria-hidden="true">
+    <defs>
+      <clipPath id="sat-planet"><circle cx="200" cy="200" r="96"/></clipPath>
+      <clipPath id="sat-front"><rect x="-60" y="200" width="520" height="260"/></clipPath>
+      <mask id="sat-out" maskUnits="userSpaceOnUse" x="-60" y="-60" width="520" height="520"><rect x="-60" y="200" width="520" height="260" fill="#fff"/><circle cx="200" cy="200" r="96" fill="#000"/></mask>
+    </defs>
+    <g fill="none">
+      <g transform="rotate(-18 200 200)">
+        <ellipse cx="200" cy="200" rx="188" ry="47" stroke="#476752" stroke-width="1.2"/>
+        <ellipse class="sat__d1" cx="200" cy="200" rx="170" ry="42.5" stroke="#476752" stroke-width="2.4" stroke-dasharray="26 8 5 8"/>
+        <ellipse class="sat__d2" cx="200" cy="200" rx="142" ry="35.5" stroke="#476752" stroke-width="2" stroke-dasharray="3 9"/>
+      </g>
+      <circle cx="200" cy="200" r="96" fill="#476752"/>
+      <g transform="rotate(-18 200 200)" mask="url(#sat-out)">
+        <ellipse cx="200" cy="200" rx="188" ry="47" stroke="#476752" stroke-width="1.2"/>
+        <ellipse class="sat__d1" cx="200" cy="200" rx="170" ry="42.5" stroke="#476752" stroke-width="2.4" stroke-dasharray="26 8 5 8"/>
+        <ellipse class="sat__d2" cx="200" cy="200" rx="142" ry="35.5" stroke="#476752" stroke-width="2" stroke-dasharray="3 9"/>
+      </g>
+      <g clip-path="url(#sat-planet)">
+        <g transform="rotate(-18 200 200)" clip-path="url(#sat-front)">
+          <ellipse cx="200" cy="200" rx="188" ry="47" stroke="#d2c8b2" stroke-width="1.2"/>
+        <ellipse class="sat__d1" cx="200" cy="200" rx="170" ry="42.5" stroke="#d2c8b2" stroke-width="2.4" stroke-dasharray="26 8 5 8"/>
+        <ellipse class="sat__d2" cx="200" cy="200" rx="142" ry="35.5" stroke="#d2c8b2" stroke-width="2" stroke-dasharray="3 9"/>
+        </g>
+      </g>
     </g>
-    <circle cx="200" cy="52" r="14" fill="#476752"/>
   </svg>
   <p class="hero__time"><span>Local time, Dubai</span><b class="js-time">--:--:--</b></p>
-  <p class="hero__intro">Hulaim is an independent designer and developer. Websites, motion and small web tools for studios and shops.</p>
-  <h1 class="hero__word" aria-label="Hulaim"></h1>
+  <p class="hero__intro">Zuhal is an independent designer and developer. Websites, motion and small web tools for studios and shops.</p>
+  <h1 class="hero__word" aria-label="Zuhal"></h1>
   <a class="hero__cue" href="#work" data-scroll><span>Scroll</span><i></i></a>
 </section>
 
@@ -245,6 +87,7 @@ body.has-cursor,body.has-cursor a,body.has-cursor button{cursor:none}
 <section id="work" aria-labelledby="work-title">
   <div class="work__head"><h2 id="work-title" class="split">Selected work</h2><span class="js-years"></span></div>
   <ul class="work__list" id="work-list"></ul>
+  <a class="work__all" href="projects.html" data-cursor="link" data-magnetic="0.2"><span>View all projects <small class="js-count"></small></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
 </section>
 
 <!-- ===================== MARQUEE ===================== -->
@@ -293,7 +136,7 @@ body.has-cursor,body.has-cursor a,body.has-cursor button{cursor:none}
 <!-- ===================== CONTACT & FOOTER ===================== -->
 <section id="contact" data-ink aria-labelledby="contact-label">
   <h2 id="contact-label" class="contact__label split">Have a project in mind?</h2>
-  <a class="contact__mail" href="mailto:hello@hulaim.studio" data-magnetic="0.1" data-cursor="link">hello@hulaim.studio</a>
+  <a class="contact__mail" href="mailto:hello@zuhal.studio" data-magnetic="0.1" data-cursor="link">hello@zuhal.studio</a>
   <div class="contact__info">
     <div><h3>Availability</h3><p>Booking projects from November</p></div>
     <div><h3>Local time</h3><p class="js-time">--:--:--</p></div>
@@ -303,7 +146,7 @@ body.has-cursor,body.has-cursor a,body.has-cursor button{cursor:none}
       </ul>
     </div>
   </div>
-  <footer class="footer__base"><span>© 2026 Hulaim. All rights reserved.</span><a href="#hero" data-scroll>Back to top</a></footer>
+  <footer class="footer__base"><span>© 2026 Zuhal. All rights reserved.</span><a href="#hero" data-scroll>Back to top</a></footer>
 </section>
 </div>
 
@@ -368,15 +211,15 @@ function splitWords(el){
   const ys = works.map(w => parseInt(w.y, 10)).filter(Boolean);
   if (ys.length) $('.js-years').textContent = Math.min(...ys) === Math.max(...ys) ? `${Math.min(...ys)}` : `${Math.min(...ys)} to ${Math.max(...ys)}`;
 })();
-$('#work-list').innerHTML = works.map((w, i) => `
+$('#work-list').innerHTML = works.map((w, i) => w.featured ? `
   <li><button class="work__row" data-i="${i}" data-cursor="view" aria-haspopup="dialog">
     <span class="work__yr">${w.y}</span><span class="work__t">${w.t}</span><span class="work__r">${w.r}</span>
-  </button></li>`).join('');
+  </button></li>` : '').join('');
 
 /* ===================== BUILD: HERO WORDMARK & LOADER LETTERS ===================== */
-const letters = 'HULAIM'.split('');
+const letters = 'ZUHAL'.split('');
 $('.hero__word').innerHTML = letters.map(c => `<span class="mask" aria-hidden="true"><span>${c}</span></span>`).join('');
-$('.loader__word').innerHTML = 'Hulaim'.split('').map(c => `<span class="mask"><span>${c}</span></span>`).join('');
+$('.loader__word').innerHTML = 'Zuhal'.split('').map(c => `<span class="mask"><span>${c}</span></span>`).join('');
 
 /* ===================== BUILD: MARQUEE CLONE ===================== */
 (() => { const g = $('.marquee__group'), t = $('.marquee__track');
@@ -491,7 +334,7 @@ window.addEventListener('load', () => {
   else {
     lockScroll(true);
     const count = {v: 0}, lc = $('.loader__count');
-    gsap.timeline({onComplete: () => { $('#loader').remove(); lockScroll(false); }})
+    gsap.timeline({onComplete: () => { $('#loader').remove(); lockScroll(false); if (location.hash && $(location.hash)) goTo(location.hash); }})
       .from('.loader__word .mask>span', {yPercent: 110, duration: 1, ease: 'expo.out', stagger: .09})
       .to(count, {v: 100, duration: 1.2, ease: 'power2.inOut', onUpdate: () => lc.textContent = Math.round(count.v) + '%'}, 0)
       .to('.loader__word .mask>span', {yPercent: -110, duration: .6, ease: 'power3.in', stagger: .04}, '+=.2')
@@ -537,7 +380,8 @@ window.addEventListener('load', () => {
   /* ---------- PARALLAX ---------- */
   if (!reduce) {
     $$('[data-parallax]').forEach(el => gsap.to(el, {yPercent: +el.dataset.parallax, ease: 'none', scrollTrigger: {trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true}}));
-    gsap.to('.hero__orb', {rotate: 120, ease: 'none', scrollTrigger: {trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true}});
+    gsap.to('.sat__d1', {strokeDashoffset: -520, ease: 'none', scrollTrigger: {trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true}});
+    gsap.to('.sat__d2', {strokeDashoffset: 480, ease: 'none', scrollTrigger: {trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true}});
     gsap.to('.hero__word', {yPercent: -18, ease: 'none', scrollTrigger: {trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true}});
   }
 

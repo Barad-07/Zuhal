@@ -1,4 +1,4 @@
-# Hulaim — Portfolio
+# Zuhal — Portfolio
 
 موقع ثابت (HTML/CSS/JS في ملف واحد: `index.html`). لا يحتاج `npm` ولا بناء.
 
@@ -23,5 +23,7 @@
 3. صورة (اختياري): ضع الملف في `images/` واكتب `img: 'images/اسم-الصورة.jpg'`،
    ولصور صفحة المشروع: `gallery: ['images/a.jpg', 'images/b.jpg']`. بدون صورة يظهر رسم تجريدي.
 4. احفظ، ثم `git add . && git commit -m "مشروع جديد" && git push`.
+
+في كل مشروع `featured:true` يعني يظهر في الصفحة الرئيسية؛ كل المشاريع (بما فيها بدون featured) تظهر في `projects.html`.
 
 عدد المشاريع في القائمة وسنواتها يتحدّثان تلقائيًا. لحذف مشروع: احذف كتلته من `projects.js`.
