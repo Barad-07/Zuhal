@@ -10,11 +10,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-<a class="skip" href="#work">Skip to selected work</a>
+<a class="skip" href="#work" data-i18n="skip">Skip to selected work</a>
 <div class="cursor" aria-hidden="true"><i></i></div>
 
 <!-- ===================== LOADER ===================== -->
@@ -26,12 +27,12 @@
 <!-- ===================== MOBILE MENU ===================== -->
 <nav id="menu" data-ink aria-label="Mobile" hidden>
   <ul class="menu__list">
-    <li><a href="#work" data-scroll>Work <small class="js-count"></small></a></li>
-    <li><a href="#about" data-scroll>About</a></li>
-    <li><a href="#services" data-scroll>Services</a></li>
-    <li><a href="#contact" data-scroll>Contact</a></li>
+    <li><a href="#work" data-scroll><span data-i18n="nav.work">Work</span> <small class="js-count"></small></a></li>
+    <li><a href="#about" data-scroll data-i18n="nav.about">About</a></li>
+    <li><a href="#services" data-scroll data-i18n="nav.services">Services</a></li>
+    <li><a href="#contact" data-scroll data-i18n="nav.contact">Contact</a></li>
   </ul>
-  <div class="menu__foot"><span>Local time <span class="js-time">--:--:--</span></span><span>Open for bookings</span></div>
+  <div class="menu__foot"><span><span data-i18n="localTime">Local time</span> <span class="js-time">--:--:--</span></span><span data-i18n="open">Open for bookings</span></div>
 </nav>
 
 <div id="page">
@@ -39,12 +40,12 @@
 <header class="site-header">
   <a class="logo" href="#hero" data-scroll aria-label="Zuhal, back to top">Zuhal</a>
   <nav class="nav" aria-label="Primary">
-    <a href="#work" data-scroll>Work</a>
-    <a href="#about" data-scroll>About</a>
-    <a href="#services" data-scroll>Services</a>
-    <a href="#contact" data-scroll>Contact</a>
+    <a href="#work" data-scroll data-i18n="nav.work">Work</a>
+    <a href="#about" data-scroll data-i18n="nav.about">About</a>
+    <a href="#services" data-scroll data-i18n="nav.services">Services</a>
+    <a href="#contact" data-scroll data-i18n="nav.contact">Contact</a>
   </nav>
-  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" data-magnetic>Menu</button>
+  <div class="hdr-actions"><button class="lang-btn" type="button">العربية</button><button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" data-magnetic data-i18n="menu">Menu</button></div>
 </header>
 
 <main id="main">
@@ -67,15 +68,15 @@
 </section>
 <!-- ===================== SELECTED WORK ===================== -->
 <section id="work" aria-labelledby="work-title">
-  <div class="work__head"><h2 id="work-title" class="split">Selected work</h2><span class="js-years"></span></div>
+  <div class="work__head"><h2 id="work-title" class="split" data-i18n="work.title">Selected work</h2><span class="js-years"></span></div>
   <ul class="work__list" id="work-list"></ul>
-  <a class="work__all" href="projects.html" data-cursor="link" data-magnetic="0.2"><span>View all projects <small class="js-count"></small></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+  <a class="work__all" href="projects.html" data-cursor="link" data-magnetic="0.2"><span><span data-i18n="viewAll">View all projects</span> <small class="js-count"></small></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
 </section>
 
 <!-- ===================== MARQUEE ===================== -->
 <div id="marquee" aria-hidden="true">
   <div class="marquee__track">
-    <div class="marquee__group"><span>Websites</span><i class="marquee__dot"></i><span>Motion</span><i class="marquee__dot"></i><span>Systems</span><i class="marquee__dot"></i><span>Web tools</span><i class="marquee__dot"></i></div>
+    <div class="marquee__group"><span data-i18n="m.web">Websites</span><i class="marquee__dot"></i><span data-i18n="m.motion">Motion</span><i class="marquee__dot"></i><span data-i18n="m.systems">Systems</span><i class="marquee__dot"></i><span data-i18n="m.tools">Web tools</span><i class="marquee__dot"></i></div>
   </div>
 </div>
 
@@ -83,33 +84,33 @@
 <section id="about" aria-labelledby="about-label">
   <svg class="about__shape" viewBox="0 0 400 400" aria-hidden="true" data-parallax="-12"><path d="M0 400A400 400 0 0 1 400 400z" fill="#476752" opacity=".9"/><path d="M60 400A140 140 0 0 1 340 400z" fill="#d2c8b2"/></svg>
   <div class="about__grid">
-    <h2 id="about-label" class="about__label split">About</h2>
+    <h2 id="about-label" class="about__label split" data-i18n="about.title">About</h2>
     <div>
-      <p class="about__text" id="about-text">I work across web development video production and workflow automation combining creativity and technology to build practical digital solutions From designing and developing websites with WordPress Elementor and React to creating motion graphics and video content I focus on turning ideas into engaging digital experiences I also build workflow automations using n8n to simplify repetitive tasks connect tools and improve efficiency</p>
-      <p class="about__note">Based in the Gulf and working with law firms, local businesses and studios anywhere. Previously a lot of spreadsheets and front desks, now pixels.</p>
+      <p class="about__text" id="about-text" data-i18n="about.text">Need a website or a system for your business? E-commerce? a portfolio? Or maybe a website for your studio? Whatever your idea is Let's turn it into something real.</p>
+      <p class="about__note" data-i18n="about.note">Based in the Gulf and working with law firms, local businesses and studios anywhere. Previously a lot of spreadsheets and front desks, now pixels.</p>
     </div>
   </div>
 </section>
 
 <!-- ===================== SERVICES / CAPABILITIES ===================== -->
 <section id="services" aria-labelledby="svc-title">
-  <h2 id="svc-title" class="svc__title split">Capabilities</h2>
+  <h2 id="svc-title" class="svc__title split" data-i18n="svc.title">Capabilities</h2>
   <ul class="svc__list" id="svc-list">
     <li class="svc__row">
-      <button class="svc__btn" id="svc-b1" aria-expanded="true" aria-controls="svc-p1"><span>01</span><span class="svc__name">Web design &amp; development</span><i class="svc__plus"></i></button>
-      <div class="svc__panel" id="svc-p1" role="region" aria-labelledby="svc-b1"><div class="svc__inner"><p>Editorial sites on WordPress and Elementor, or hand-coded when the brief calls for it. Fast, accessible and easy for clients to edit.</p><ul class="svc__tags"><li>WordPress</li><li>Elementor</li><li>GSAP</li><li>Performance</li></ul></div></div>
+      <button class="svc__btn" id="svc-b1" aria-expanded="true" aria-controls="svc-p1"><span>01</span><span class="svc__name" data-i18n="svc1">Web design &amp; development</span><i class="svc__plus"></i></button>
+      <div class="svc__panel" id="svc-p1" role="region" aria-labelledby="svc-b1"><div class="svc__inner"><p data-i18n="svc1p">Editorial sites on WordPress and Elementor, or hand-coded when the brief calls for it. Fast, accessible and easy for clients to edit.</p><ul class="svc__tags"><li>WordPress</li><li>Elementor</li><li>GSAP</li><li>Performance</li></ul></div></div>
     </li>
     <li class="svc__row">
-      <button class="svc__btn" id="svc-b2" aria-expanded="false" aria-controls="svc-p2"><span>02</span><span class="svc__name">Motion graphics</span><i class="svc__plus"></i></button>
-      <div class="svc__panel" id="svc-p2" role="region" aria-labelledby="svc-b2"><div class="svc__inner"><p>Titles, product loops and social cuts. From storyboard to final render, with 3D where it adds depth.</p><ul class="svc__tags"><li>After Effects</li><li>Blender</li><li>Title design</li></ul></div></div>
+      <button class="svc__btn" id="svc-b2" aria-expanded="false" aria-controls="svc-p2"><span>02</span><span class="svc__name" data-i18n="svc2">Motion graphics</span><i class="svc__plus"></i></button>
+      <div class="svc__panel" id="svc-p2" role="region" aria-labelledby="svc-b2"><div class="svc__inner"><p data-i18n="svc2p">Titles, product loops and social cuts. From storyboard to final render, with 3D where it adds depth.</p><ul class="svc__tags"><li>After Effects</li><li>Blender</li><li>Title design</li></ul></div></div>
     </li>
     <li class="svc__row">
-      <button class="svc__btn" id="svc-b3" aria-expanded="false" aria-controls="svc-p3"><span>03</span><span class="svc__name">Interaction systems</span><i class="svc__plus"></i></button>
-      <div class="svc__panel" id="svc-p3" role="region" aria-labelledby="svc-b3"><div class="svc__inner"><p>Scroll stories, cursor states and animated components, delivered as reusable pieces your team can maintain.</p><ul class="svc__tags"><li>ScrollTrigger</li><li>Lenis</li><li>Component libraries</li></ul></div></div>
+      <button class="svc__btn" id="svc-b3" aria-expanded="false" aria-controls="svc-p3"><span>03</span><span class="svc__name" data-i18n="svc3">Interaction systems</span><i class="svc__plus"></i></button>
+      <div class="svc__panel" id="svc-p3" role="region" aria-labelledby="svc-b3"><div class="svc__inner"><p data-i18n="svc3p">Scroll stories, cursor states and animated components, delivered as reusable pieces your team can maintain.</p><ul class="svc__tags"><li>ScrollTrigger</li><li>Lenis</li><li>Component libraries</li></ul></div></div>
     </li>
     <li class="svc__row">
-      <button class="svc__btn" id="svc-b4" aria-expanded="false" aria-controls="svc-p4"><span>04</span><span class="svc__name">Web tools</span><i class="svc__plus"></i></button>
-      <div class="svc__panel" id="svc-p4" role="region" aria-labelledby="svc-b4"><div class="svc__inner"><p>Small utilities such as PDF tools, calculators and forms. Deployed, branded and localised for a niche audience.</p><ul class="svc__tags"><li>Open source</li><li>Right-to-left layouts</li><li>Deployment</li></ul></div></div>
+      <button class="svc__btn" id="svc-b4" aria-expanded="false" aria-controls="svc-p4"><span>04</span><span class="svc__name" data-i18n="svc4">Web tools</span><i class="svc__plus"></i></button>
+      <div class="svc__panel" id="svc-p4" role="region" aria-labelledby="svc-b4"><div class="svc__inner"><p data-i18n="svc4p">Small utilities such as PDF tools, calculators and forms. Deployed, branded and localised for a niche audience.</p><ul class="svc__tags"><li>Open source</li><li>Right-to-left layouts</li><li>Deployment</li></ul></div></div>
     </li>
   </ul>
 </section>
@@ -117,22 +118,22 @@
 
 <!-- ===================== CONTACT & FOOTER ===================== -->
 <section id="contact" data-ink aria-labelledby="contact-label">
-  <h2 id="contact-label" class="contact__label split">Have a project in mind?</h2>
+  <h2 id="contact-label" class="contact__label split" data-i18n="contact.title">Have a project in mind?</h2>
   <a class="contact__mail" href="mailto:zuhal@astermail.org" data-magnetic="0.1" data-cursor="link">zuhal@astermail.org</a>
   <div class="contact__info">
-    <div><h3>Elsewhere</h3>
+    <div><h3 data-i18n="elsewhere">Elsewhere</h3>
       <ul class="footer__social">
         <li><a href="#" data-magnetic="0.25">Instagram</a></li><li><a href="#" data-magnetic="0.25">Behance</a></li>
       </ul>
     </div>
   </div>
-  <footer class="footer__base"><span>© 2026 Zuhal. All rights reserved.</span><a href="#hero" data-scroll>Back to top</a></footer>
+  <footer class="footer__base"><span data-i18n="rights">© 2026 Zuhal. All rights reserved.</span><a href="#hero" data-scroll data-i18n="top">Back to top</a></footer>
 </section>
 </div>
 
 <!-- ===================== CASE-STUDY OVERLAY ===================== -->
 <div id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden>
-  <div class="case__bar"><span class="case__idx"></span><button id="case-close" data-magnetic>Close</button></div>
+  <div class="case__bar"><span class="case__idx"></span><button id="case-close" data-magnetic data-i18n="close">Close</button></div>
   <div class="case__scroll" data-lenis-prevent>
     <header class="case__head"><p class="case__meta"></p><h2 id="case-title"></h2></header>
     <div class="case__hero"></div>
@@ -141,7 +142,7 @@
       <p class="case__text"></p>
     </div>
     <div class="case__strip" data-cursor="drag" aria-label="Project gallery, drag to scroll"></div>
-    <button class="case__next" data-ink><span>Next project</span><b></b></button>
+    <button class="case__next" data-ink><span data-i18n="next">Next project</span><b></b></button>
   </div>
 </div>
 <div class="preview" aria-hidden="true"></div>
@@ -150,6 +151,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js';document.head.appendChild(s)"></script>
 
+<script src="i18n.js"></script>
 <script src="projects.js"></script>
 <script>
 /* ===================== ARTWORK (used when a project has no image) ===================== */
@@ -158,7 +160,7 @@ function art(i, v = 0){
   // a project with its own pictures: img = main picture, gallery = extra pictures for the case study
   const w = works[i];
   const pics = w.img ? [w.img, ...(w.gallery || [])] : null;
-  if (pics) return `<img class="art art--img" src="${pics[v % pics.length]}" alt="${w.t}" loading="lazy" decoding="async">`;
+  if (pics) return `<img class="art art--img" src="${pics[v % pics.length]}" alt="${WL(w,'t')}" loading="lazy" decoding="async">`;
   const vb = ['0 0 400 500','100 120 200 250','0 250 400 250'][v];
   const S = [
     `<g class="b">${range(6).map(k=>`<rect x="${40+k*58}" y="${150+k*18}" width="34" height="${300-k*18}" opacity="${.45+k*.11}"/>`).join('')}<circle cx="290" cy="110" r="54"/></g>`,
@@ -189,11 +191,11 @@ function splitWords(el){
 (() => {
   $$('.js-count').forEach(n => n.textContent = `(${String(works.length).padStart(2, '0')})`);
   const ys = works.map(w => parseInt(w.y, 10)).filter(Boolean);
-  if (ys.length) $('.js-years').textContent = Math.min(...ys) === Math.max(...ys) ? `${Math.min(...ys)}` : `${Math.min(...ys)} to ${Math.max(...ys)}`;
+  if (ys.length) $('.js-years').textContent = Math.min(...ys) === Math.max(...ys) ? `${Math.min(...ys)}` : `${Math.min(...ys)} ${T('to')} ${Math.max(...ys)}`;
 })();
 $('#work-list').innerHTML = works.map((w, i) => w.featured ? `
   <li><button class="work__row" data-i="${i}" data-cursor="view" aria-haspopup="dialog">
-    <span class="work__yr">${w.y}</span><span class="work__t">${w.t}</span><span class="work__r">${w.r}</span>
+    <span class="work__yr">${w.y}</span><span class="work__t">${WL(w,'t')}</span><span class="work__r">${WL(w,'r')}</span>
   </button></li>` : '').join('');
 
 /* ===================== BUILD: HERO WORDMARK & LOADER LETTERS ===================== */
@@ -330,7 +332,7 @@ function noMotionFallback(){
   }));
   // mobile menu
   const menu = $('#menu'), btn = $('#menu-btn');
-  const set = open => { menu.hidden = !open; menu.style.clipPath = 'none'; btn.setAttribute('aria-expanded', open); btn.textContent = open ? 'Close' : 'Menu'; btn.closest('.site-header').style.color = open ? 'var(--sand)' : ''; };
+  const set = open => { menu.hidden = !open; menu.style.clipPath = 'none'; btn.setAttribute('aria-expanded', open); btn.textContent = open ? T('close') : T('menu'); btn.closest('.site-header').style.color = open ? 'var(--sand)' : ''; };
   btn.addEventListener('click', () => set(menu.hidden));
   $$('#menu a').forEach(a => a.addEventListener('click', () => set(false)));
   window.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) set(false); });
@@ -364,7 +366,7 @@ window.addEventListener('load', () => {
       const el = e.target.closest('[data-cursor],a,button');
       const state = el ? (el.dataset.cursor || 'link') : 'default';
       cur.dataset.state = state;
-      dot.textContent = (state === 'view' || state === 'drag') ? state : '';
+      dot.textContent = (state === 'view' || state === 'drag') ? T(state) : '';
       cur.classList.toggle('on-ink', !!e.target.closest('[data-ink]'));
     });
   }
@@ -375,7 +377,7 @@ window.addEventListener('load', () => {
   intro.from(heroLetters, {yPercent: 115, duration: 1.3, ease: 'expo.out', stagger: .07})
        .from('.hero__time,.hero__intro,.hero__cue', {opacity: 0, y: 16, duration: .9, stagger: .12, ease: 'power3.out'}, '-=.9')
        .from('.hero__orb', {scale: .8, opacity: 0, duration: 1.4, ease: 'power3.out'}, '<');
-  if (reduce) { $('#loader').remove(); intro.progress(1); }
+  if (reduce || window.ZSKIP) { $('#loader').remove(); intro.progress(1); }
   else {
     lockScroll(true);
     const count = {v: 0}, lc = $('.loader__count');
@@ -401,7 +403,7 @@ window.addEventListener('load', () => {
   const menu = $('#menu'), menuBtn = $('#menu-btn');
   function toggleMenu(open){
     menuBtn.setAttribute('aria-expanded', open);
-    menuBtn.textContent = open ? 'Close' : 'Menu';
+    menuBtn.textContent = open ? T('close') : T('menu');
     menuBtn.closest('.site-header').style.color = open ? 'var(--sand)' : '';
     if (open) {
       menu.hidden = false; page.inert = false; lockScroll(true);
@@ -439,15 +441,15 @@ window.addEventListener('load', () => {
   let lastTrigger = null, current = 0;
   function fillCase(i){
     const w = works[i]; current = i;
-    $('.case__idx').textContent = `Project ${String(i + 1).padStart(2, '0')} of ${String(works.length).padStart(2, '0')}`;
-    $('.case__meta').textContent = `${w.client}, ${w.y}`;
-    $('#case-title').textContent = w.t;
+    $('.case__idx').textContent = T('project', {i: String(i + 1).padStart(2, '0'), n: String(works.length).padStart(2, '0')});
+    $('.case__meta').textContent = `${WL(w,'client')}${LANG === 'ar' ? '، ' : ', '}${w.y}`;
+    $('#case-title').textContent = WL(w,'t');
     $('.case__hero').innerHTML = art(i);
-    $('.case__facts').innerHTML = `<div><dt>Role</dt><dd>${w.r}</dd></div><div><dt>Year</dt><dd>${w.y}</dd></div><div><dt>Client</dt><dd>${w.client}</dd></div><div><dt>Tools</dt><dd>${w.stack}</dd></div>`;
+    $('.case__facts').innerHTML = `<div><dt>${T('role')}</dt><dd>${WL(w,'r')}</dd></div><div><dt>${T('year')}</dt><dd>${w.y}</dd></div><div><dt>${T('client')}</dt><dd>${WL(w,'client')}</dd></div><div><dt>${T('tools')}</dt><dd>${WL(w,'stack')}</dd></div>`;
     $('.case__text').textContent = w.d;
   const g = w.img ? (w.gallery || []) : null;
-  $('.case__strip').innerHTML = g ? g.map(src => `<div><img class="art art--img" src="${src}" alt="${w.t}" loading="lazy"></div>`).join('') : [1, 2, 0].map(v => `<div>${art(i, v)}</div>`).join('');
-  $('.case__strip').hidden = !!g && !g.length;    $('.case__next b').textContent = works[(i + 1) % works.length].t;
+  $('.case__strip').innerHTML = g ? g.map(src => `<div><img class="art art--img" src="${src}" alt="${WL(w,'t')}" loading="lazy"></div>`).join('') : [1, 2, 0].map(v => `<div>${art(i, v)}</div>`).join('');
+  $('.case__strip').hidden = !!g && !g.length;    $('.case__next b').textContent = WL(works[(i + 1) % works.length], 't');
     csScroll.scrollTop = 0;
   }
   function openCase(i, trigger){

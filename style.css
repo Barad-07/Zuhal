@@ -210,3 +210,49 @@ body.has-cursor,body.has-cursor a,body.has-cursor button{cursor:none}
   .cursor{display:none!important}
   body.has-cursor,body.has-cursor a,body.has-cursor button{cursor:auto!important}
 }
+
+/* ===================== LANGUAGE SWITCH (EN / AR) ===================== */
+.hdr-actions{display:flex;align-items:center;gap:1rem}
+.lang-btn{position:relative;z-index:160;font:500 .78rem/1 var(--mono);padding:.55rem .95rem;border:1px solid currentColor;border-radius:2rem;white-space:nowrap;transition:opacity .3s}
+.lang-btn:hover,.lang-btn:focus-visible{opacity:.6}
+.lang-btn[lang="ar"]{font-family:'IBM Plex Sans Arabic',var(--mono);font-size:.85rem}
+
+/* Arabic typography: Arabic fonts, no letter-spacing (it breaks letter joining), roomier lines */
+html[lang="ar"]{--serif:'Instrument Serif','Noto Naskh Arabic',Georgia,serif;--mono:'DM Mono','IBM Plex Sans Arabic',ui-monospace,sans-serif}
+html[lang="ar"] *{letter-spacing:0!important}
+/* keep the tight tracking on the Latin wordmark, logo and loader */
+html[lang="ar"] .hero__word,html[lang="ar"] .hero__word *{letter-spacing:-.06em!important}
+html[lang="ar"] .loader__word,html[lang="ar"] .loader__word *{letter-spacing:-.05em!important}
+html[lang="ar"] .logo{letter-spacing:-.03em!important}
+html[lang="ar"] body{line-height:1.8}
+html[lang="ar"] :is(.work__head h2,.about__label,.svc__title,.contact__label,.all__head h1){line-height:1.35}
+html[lang="ar"] :is(.work__t,.card__t,.case__next b,.menu__list a){line-height:1.4}
+html[lang="ar"] #case-title{line-height:1.3}
+html[lang="ar"] :is(.about__text,.case__text){line-height:1.5}
+html[lang="ar"] :is(.svc__name,.case__facts dd){line-height:1.4}
+html[lang="ar"] .marquee__group{line-height:1.5;font-style:normal}
+html[lang="ar"] .split .mask{padding:.12em 0 .28em;margin:-.12em 0 -.28em}
+html[lang="ar"] :is(.work__row:hover .work__t,.card:hover .card__t){font-style:normal}
+
+/* Right-to-left layout fixes */
+html[dir="rtl"] button{text-align:right}
+html[dir="rtl"] :is(.work__r,.card__r){text-align:left}
+html[dir="rtl"] .nav a::after{transform-origin:right}
+html[dir="rtl"] .svc__inner{padding-left:0;padding-right:4rem}
+html[dir="rtl"] .about__text .aw{margin-right:0;margin-left:.22em}
+html[dir="rtl"] .case__hero{margin:0 22vw 0 var(--pad)}
+/* things that must stay left-to-right: the Latin wordmark, the scrolling marquee, the drag strip, the image viewer, the e-mail */
+html[dir="rtl"] :is(.hero__word,.loader__word,#marquee,.case__strip,.lb,.contact__mail){direction:ltr}
+html[dir="rtl"] .contact__mail{display:block;text-align:right}
+@media(min-width:800px){
+  html[dir="rtl"] .work__list li:nth-child(even) .work__t{padding-left:0;padding-right:14vw}
+}
+@media(min-width:900px){
+  html[dir="rtl"] .case__body{margin-left:0;margin-right:22vw}
+  html[dir="rtl"] .about__note{margin-left:6vw;margin-right:auto}
+}
+@media(hover:hover){
+  html[dir="rtl"] .work__row:hover .work__t,html[dir="rtl"] .work__row:focus-visible .work__t{transform:translateX(-1.6vw)}
+  html[dir="rtl"] .svc__btn:hover .svc__name{transform:translateX(-.6rem)}
+  html[dir="rtl"] .card:hover .card__t,html[dir="rtl"] .card:focus-visible .card__t{transform:translateX(-.6rem)}
+}

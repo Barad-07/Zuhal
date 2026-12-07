@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
 #all{padding:20vh var(--pad) 14vh;min-height:100svh}
@@ -31,43 +32,43 @@
 </head>
 
 <body>
-<a class="skip" href="#all">Skip to projects</a>
+<a class="skip" href="#all" data-i18n="skipProjects">Skip to projects</a>
 <div class="cursor" aria-hidden="true"><i></i></div>
 
 <nav id="menu" data-ink aria-label="Mobile" hidden>
   <ul class="menu__list">
-    <li><a href="index.html#work">Work <small class="js-count"></small></a></li>
-    <li><a href="index.html#about">About</a></li>
-    <li><a href="index.html#services">Services</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="index.html#work"><span data-i18n="nav.work">Work</span> <small class="js-count"></small></a></li>
+    <li><a href="index.html#about" data-i18n="nav.about">About</a></li>
+    <li><a href="index.html#services" data-i18n="nav.services">Services</a></li>
+    <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
   </ul>
-  <div class="menu__foot"><span>Local time <span class="js-time">--:--:--</span></span><span>Open for bookings</span></div>
+  <div class="menu__foot"><span><span data-i18n="localTime">Local time</span> <span class="js-time">--:--:--</span></span><span data-i18n="open">Open for bookings</span></div>
 </nav>
 
 <div id="page">
 <header class="site-header">
   <a class="logo" href="index.html" aria-label="Zuhal, back to home">Zuhal</a>
   <nav class="nav" aria-label="Primary">
-    <a href="index.html#work">Work</a>
-    <a href="index.html#about">About</a>
-    <a href="index.html#services">Services</a>
-    <a href="index.html#contact">Contact</a>
+    <a href="index.html#work" data-i18n="nav.work">Work</a>
+    <a href="index.html#about" data-i18n="nav.about">About</a>
+    <a href="index.html#services" data-i18n="nav.services">Services</a>
+    <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
   </nav>
-  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" data-magnetic>Menu</button>
+  <div class="hdr-actions"><button class="lang-btn" type="button">العربية</button><button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" data-magnetic data-i18n="menu">Menu</button></div>
 </header>
 
 <main id="main">
   <section id="all" aria-labelledby="all-title">
-    <div class="all__head"><h1 id="all-title">All projects</h1><span class="js-count"></span></div>
+    <div class="all__head"><h1 id="all-title" data-i18n="allProjects">All projects</h1><span class="js-count"></span></div>
     <ul class="all__grid" id="all-grid"></ul>
   </section>
 </main>
-<footer class="all__foot"><span>© 2026 Zuhal. All rights reserved.</span><a href="index.html">Back to home</a></footer>
+<footer class="all__foot"><span data-i18n="rights">© 2026 Zuhal. All rights reserved.</span><a href="index.html" data-i18n="home">Back to home</a></footer>
 </div>
 
 <!-- ===================== CASE-STUDY OVERLAY ===================== -->
 <div id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden>
-  <div class="case__bar"><span class="case__idx"></span><button id="case-close" data-magnetic>Close</button></div>
+  <div class="case__bar"><span class="case__idx"></span><button id="case-close" data-magnetic data-i18n="close">Close</button></div>
   <div class="case__scroll" data-lenis-prevent>
     <header class="case__head"><p class="case__meta"></p><h2 id="case-title"></h2></header>
     <div class="case__hero"></div>
@@ -76,13 +77,14 @@
       <p class="case__text"></p>
     </div>
     <div class="case__strip" data-cursor="drag" aria-label="Project gallery, drag to scroll"></div>
-    <button class="case__next" data-ink><span>Next project</span><b></b></button>
+    <button class="case__next" data-ink><span data-i18n="next">Next project</span><b></b></button>
   </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js';document.head.appendChild(s)"></script>
+<script src="i18n.js"></script>
 <script src="projects.js"></script>
 <script>
 /* ===================== HELPERS ===================== */
@@ -90,7 +92,7 @@ const range = n => [...Array(n).keys()];
 function art(i, v = 0){
   const w = works[i];
   const pics = w.img ? [w.img, ...(w.gallery || [])] : null;
-  if (pics) return `<img class="art art--img" src="${pics[v % pics.length]}" alt="${w.t}" loading="lazy" decoding="async">`;
+  if (pics) return `<img class="art art--img" src="${pics[v % pics.length]}" alt="${WL(w,'t')}" loading="lazy" decoding="async">`;
   const vb = ['0 0 400 500','100 120 200 250','0 250 400 250'][v];
   const S = [
     `<g class="b">${range(6).map(k=>`<rect x="${40+k*58}" y="${150+k*18}" width="34" height="${300-k*18}" opacity="${.45+k*.11}"/>`).join('')}<circle cx="290" cy="110" r="54"/></g>`,
@@ -113,7 +115,7 @@ $$('.js-count').forEach(n => n.textContent = `(${String(works.length).padStart(2
 $('#all-grid').innerHTML = works.map((w, i) => `
   <li><button class="card" data-i="${i}" data-cursor="view" aria-haspopup="dialog">
     <div class="card__img">${art(i)}</div>
-    <div class="card__meta"><span class="card__t">${w.t}</span><span class="card__r">${w.y}<br>${w.r}</span></div>
+    <div class="card__meta"><span class="card__t">${WL(w,'t')}</span><span class="card__r">${w.y}<br>${WL(w,'r')}</span></div>
   </button></li>`).join('');
 
 /* ===================== LIVE LOCAL TIME ===================== */
@@ -146,7 +148,7 @@ window.addEventListener('load', () => {
       const el = e.target.closest('[data-cursor],a,button');
       const state = el ? (el.dataset.cursor || 'link') : 'default';
       cur.dataset.state = state;
-      dot.textContent = (state === 'view' || state === 'drag') ? state : '';
+      dot.textContent = (state === 'view' || state === 'drag') ? T(state) : '';
       cur.classList.toggle('on-ink', !!e.target.closest('[data-ink]'));
     });
   }
@@ -161,7 +163,7 @@ window.addEventListener('load', () => {
   const menu = $('#menu'), menuBtn = $('#menu-btn');
   function toggleMenu(open){
     menuBtn.setAttribute('aria-expanded', open);
-    menuBtn.textContent = open ? 'Close' : 'Menu';
+    menuBtn.textContent = open ? T('close') : T('menu');
     menuBtn.closest('.site-header').style.color = open ? 'var(--sand)' : '';
     if (open) {
       menu.hidden = false; lockScroll(true);
@@ -183,16 +185,16 @@ window.addEventListener('load', () => {
   let lastTrigger = null, current = 0;
   function fillCase(i){
     const w = works[i]; current = i;
-    $('.case__idx').textContent = `Project ${String(i + 1).padStart(2, '0')} of ${String(works.length).padStart(2, '0')}`;
-    $('.case__meta').textContent = `${w.client}, ${w.y}`;
-    $('#case-title').textContent = w.t;
+    $('.case__idx').textContent = T('project', {i: String(i + 1).padStart(2, '0'), n: String(works.length).padStart(2, '0')});
+    $('.case__meta').textContent = `${WL(w,'client')}${LANG === 'ar' ? '، ' : ', '}${w.y}`;
+    $('#case-title').textContent = WL(w,'t');
     $('.case__hero').innerHTML = art(i);
-    $('.case__facts').innerHTML = `<div><dt>Role</dt><dd>${w.r}</dd></div><div><dt>Year</dt><dd>${w.y}</dd></div><div><dt>Client</dt><dd>${w.client}</dd></div><div><dt>Tools</dt><dd>${w.stack}</dd></div>`;
+    $('.case__facts').innerHTML = `<div><dt>${T('role')}</dt><dd>${WL(w,'r')}</dd></div><div><dt>${T('year')}</dt><dd>${w.y}</dd></div><div><dt>${T('client')}</dt><dd>${WL(w,'client')}</dd></div><div><dt>${T('tools')}</dt><dd>${WL(w,'stack')}</dd></div>`;
     $('.case__text').textContent = w.d || '';
     const g = w.img ? (w.gallery || []) : null;
-    $('.case__strip').innerHTML = g ? g.map(src => `<div><img class="art art--img" src="${src}" alt="${w.t}" loading="lazy"></div>`).join('') : [1, 2, 0].map(v => `<div>${art(i, v)}</div>`).join('');
+    $('.case__strip').innerHTML = g ? g.map(src => `<div><img class="art art--img" src="${src}" alt="${WL(w,'t')}" loading="lazy"></div>`).join('') : [1, 2, 0].map(v => `<div>${art(i, v)}</div>`).join('');
     $('.case__strip').hidden = !!g && !g.length;
-    $('.case__next b').textContent = works[(i + 1) % works.length].t;
+    $('.case__next b').textContent = WL(works[(i + 1) % works.length], 't');
     csScroll.scrollTop = 0;
   }
   function openCase(i, trigger){

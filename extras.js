@@ -15,10 +15,10 @@
 
   // ===================== الإعدادات (عدّل هنا) =====================
   const TEXT = {
-    visit: 'Visit the live site',  // نص زر زيارة الموقع
-    close: 'Close',
-    prev: 'Previous image',
-    next: 'Next image'
+    visit: T('visit'),  // نص زر زيارة الموقع (الترجمة في i18n.js)
+    close: T('close'),
+    prev: T('prev'),
+    next: T('nextImg')
   };
   // ================================================================
 
@@ -109,7 +109,7 @@
   lb.hidden = true;
   lb.setAttribute('role', 'dialog');
   lb.setAttribute('aria-modal', 'true');
-  lb.setAttribute('aria-label', 'Image viewer');
+  lb.setAttribute('aria-label', T('viewer'));
   lb.dataset.lenisPrevent = '';
   lb.dataset.ink = '';
   lb.innerHTML = `
