@@ -34,7 +34,7 @@
     },
     ar: {
       'skip': 'تخطَّ إلى الأعمال المختارة', 'skipProjects': 'تخطَّ إلى المشاريع',
-      'nav.work': 'الأعمال', 'nav.about': 'نبذة', 'nav.services': 'الخدمات', 'nav.contact': 'تواصل',
+      'nav.home': 'الرئيسية','nav.work': 'الأعمال', 'nav.about': 'نبذة', 'nav.services': 'الخدمات', 'nav.contact': 'تواصل',
       'menu': 'القائمة', 'close': 'إغلاق', 'localTime': 'التوقيت المحلي', 'open': 'متاح لاستقبال الحجوزات',
       'work.title': 'أعمال مختارة', 'viewAll': 'عرض كل المشاريع',
       'm.web': 'مواقع', 'm.motion': 'موشن', 'm.systems': 'أنظمة', 'm.tools': 'أدوات ويب',
@@ -94,7 +94,7 @@
 
   /* ---------- زر اللغة ---------- */
   document.querySelectorAll('.lang-btn').forEach(function (btn) {
-    btn.textContent = lang === 'ar' ? 'English' : 'العربية';
+    btn.textContent = lang === 'ar' ? 'E' : 'ع';
     btn.setAttribute('lang', lang === 'ar' ? 'en' : 'ar');
     btn.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
     btn.addEventListener('click', function () {

@@ -25,27 +25,31 @@
 </div>
 
 <!-- ===================== MOBILE MENU ===================== -->
-<nav id="menu" data-ink aria-label="Mobile" hidden>
-  <ul class="menu__list">
-    <li><a href="#work" data-scroll><span data-i18n="nav.work">Work</span> <small class="js-count"></small></a></li>
-    <li><a href="#about" data-scroll data-i18n="nav.about">About</a></li>
-    <li><a href="#services" data-scroll data-i18n="nav.services">Services</a></li>
-    <li><a href="#contact" data-scroll data-i18n="nav.contact">Contact</a></li>
-  </ul>
-  <div class="menu__foot"><span><span data-i18n="localTime">Local time</span> <span class="js-time">--:--:--</span></span><span data-i18n="open">Open for bookings</span></div>
+<nav id="menu" aria-label="Mobile" hidden>
+  <button class="menu__close" id="menu-close-label" type="button" data-i18n="close">Close</button>
+  <ol class="menu__list">
+    <li><span class="menu__num" aria-hidden="true">01.</span><a href="#hero" data-scroll data-i18n="nav.home">HOME</a></li>
+    <li><span class="menu__num" aria-hidden="true">02.</span><a href="#about" data-scroll data-i18n="nav.about">About</a></li>
+    <li><span class="menu__num" aria-hidden="true">03.</span><a href="#work" data-scroll data-i18n="nav.work">Work</a></li>
+    <li><span class="menu__num" aria-hidden="true">04.</span><a href="#contact" data-scroll data-i18n="nav.contact">Contact</a></li>
+  </ol>
 </nav>
 
 <div id="page">
 <!-- ===================== HEADER ===================== -->
 <header class="site-header">
-  <a class="logo" href="#hero" data-scroll aria-label="Zuhal, back to top">Zuhal</a>
+  <div class="rail">
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+      <span class="menu-btn__bar"></span><span class="menu-btn__bar"></span><span class="menu-btn__bar"></span>
+    </button>
+    <a class="rail__word" href="#hero" data-scroll aria-label="Zuhal, back to top"><span>Zuhal</span></a>
+  </div>
   <nav class="nav" aria-label="Primary">
     <a href="#work" data-scroll data-i18n="nav.work">Work</a>
     <a href="#about" data-scroll data-i18n="nav.about">About</a>
-    <a href="#services" data-scroll data-i18n="nav.services">Services</a>
     <a href="#contact" data-scroll data-i18n="nav.contact">Contact</a>
   </nav>
-  <div class="hdr-actions"><button class="lang-btn" type="button">العربية</button><button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" data-magnetic data-i18n="menu">Menu</button></div>
+  <div class="hdr-actions"><button class="lang-btn" type="button" aria-label="Switch to Arabic">ع</button></div>
 </header>
 
 <main id="main">
@@ -82,17 +86,15 @@
 
 <!-- ===================== ABOUT ===================== -->
 <section id="about" aria-labelledby="about-label">
-  <svg class="about__shape" viewBox="0 0 400 400" aria-hidden="true" data-parallax="-12"><path d="M0 400A400 400 0 0 1 400 400z" fill="#476752" opacity=".9"/><path d="M60 400A140 140 0 0 1 340 400z" fill="#d2c8b2"/></svg>
   <div class="about__grid">
     <h2 id="about-label" class="about__label split" data-i18n="about.title">About</h2>
     <div>
       <p class="about__text" id="about-text" data-i18n="about.text">Need a website or a system for your business? E-commerce? a portfolio? Or maybe a website for your studio? Whatever your idea is Let's turn it into something real.</p>
-      <p class="about__note" data-i18n="about.note">Based in the Gulf and working with law firms, local businesses and studios anywhere. Previously a lot of spreadsheets and front desks, now pixels.</p>
     </div>
   </div>
 </section>
 
-<!-- ===================== SERVICES / CAPABILITIES ===================== -->
+<!-- ===================== SERVICES / CAPABILITIES ===================== 
 <section id="services" aria-labelledby="svc-title">
   <h2 id="svc-title" class="svc__title split" data-i18n="svc.title">Capabilities</h2>
   <ul class="svc__list" id="svc-list">
@@ -114,7 +116,12 @@
     </li>
   </ul>
 </section>
-</main>
+</main>   -->
+
+
+
+
+
 
 <!-- ===================== CONTACT & FOOTER ===================== -->
 <section id="contact" data-ink aria-labelledby="contact-label">
@@ -123,7 +130,7 @@
   <div class="contact__info">
     <div><h3 data-i18n="elsewhere">Elsewhere</h3>
       <ul class="footer__social">
-        <li><a href="#" data-magnetic="0.25">Instagram</a></li><li><a href="#" data-magnetic="0.25">Behance</a></li>
+        <li><a href="#" data-magnetic="0.25">Instagram</a></li>
       </ul>
     </div>
   </div>
@@ -187,6 +194,24 @@ function splitWords(el){
   return $$('.mask>span', el);
 }
 
+/* ===================== RAIL: HIDE ON SCROLL DOWN, SHOW ON SCROLL UP =====================
+   Works with plain CSS classes (no GSAP dependency), so it still runs even in the
+   no-motion fallback. Hides as soon as the page moves down at all, even inside the
+   hero section, and shows again on any upward scroll or at the very top. */
+(() => {
+  const rail = $('.rail');
+  if (!rail) return;
+  let lastY = window.scrollY || 0;
+  const setHidden = on => rail.classList.toggle('rail--hidden', on);
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY || 0;
+    if (y <= 0) setHidden(false);
+    else if (y > lastY) setHidden(true);
+    else if (y < lastY) setHidden(false);
+    lastY = y;
+  }, {passive: true});
+})();
+
 /* ===================== BUILD: WORK LIST ===================== */
 (() => {
   $$('.js-count').forEach(n => n.textContent = `(${String(works.length).padStart(2, '0')})`);
@@ -208,15 +233,6 @@ $('.loader__word').innerHTML = 'Zuhal'.split('').map(c => `<span class="mask"><s
   t.appendChild(g.cloneNode(true)); t.appendChild(g.cloneNode(true)); t.appendChild(g.cloneNode(true));
   t.style.animationDuration = '40s'; })();
 
-/* ===================== LIVE LOCAL TIME ===================== */
-(() => {
-  const f = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Dubai', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false});
-  const tick = () => { const s = f.format(new Date()); $$('.js-time').forEach(n => n.textContent = s); };
-  tick(); setInterval(tick, 1000);
-})();
-
-
-
 /* ==========================================================================
    hero.js — Saturn + eye in the hero
    Dubai clock, the pupil follows the pointer, and the eye blinks every 10–15 s.
@@ -234,11 +250,6 @@ $('.loader__word').innerHTML = 'Zuhal'.split('').map(c => `<span class="mask"><s
   const FIRST_BLINK = 4500;
   const BLINK_EVERY = [10000, 15000];
   // ================================================================
-
-  /* Dubai clock */
-  const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', hour: '2-digit', minute: '2-digit', hour12: false });
-  const tick = () => document.querySelectorAll('.js-clock').forEach((n) => { n.textContent = f.format(new Date()); });
-  tick(); setInterval(tick, 15000);
 
   /* Eye */
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -331,9 +342,10 @@ function noMotionFallback(){
     btn.setAttribute('aria-expanded', String(!open));
   }));
   // mobile menu
-  const menu = $('#menu'), btn = $('#menu-btn');
-  const set = open => { menu.hidden = !open; menu.style.clipPath = 'none'; btn.setAttribute('aria-expanded', open); btn.textContent = open ? T('close') : T('menu'); btn.closest('.site-header').style.color = open ? 'var(--sand)' : ''; };
+  const menu = $('#menu'), btn = $('#menu-btn'), closeLabel = $('#menu-close-label');
+  const set = open => { menu.hidden = !open; menu.style.clipPath = 'none'; btn.setAttribute('aria-expanded', open); btn.closest('.site-header').classList.toggle('is-open', open); };
   btn.addEventListener('click', () => set(menu.hidden));
+  closeLabel?.addEventListener('click', () => set(false));
   $$('#menu a').forEach(a => a.addEventListener('click', () => set(false)));
   window.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) set(false); });
   initPreview();
@@ -400,22 +412,22 @@ window.addEventListener('load', () => {
   }));
 
   /* ---------- MOBILE MENU ---------- */
-  const menu = $('#menu'), menuBtn = $('#menu-btn');
+  const menu = $('#menu'), menuBtn = $('#menu-btn'), menuCloseLabel = $('#menu-close-label');
   function toggleMenu(open){
     menuBtn.setAttribute('aria-expanded', open);
-    menuBtn.textContent = open ? T('close') : T('menu');
-    menuBtn.closest('.site-header').style.color = open ? 'var(--sand)' : '';
+    menuBtn.closest('.site-header').classList.toggle('is-open', open);
     if (open) {
       menu.hidden = false; page.inert = false; lockScroll(true);
       gsap.to(menu, {clipPath: 'inset(0 0 0% 0)', duration: .9, ease: 'expo.inOut'});
-      gsap.fromTo('.menu__list a', {yPercent: 110}, {yPercent: 0, duration: .9, ease: 'expo.out', stagger: .07, delay: .35});
-      gsap.fromTo('.menu__foot', {opacity: 0}, {opacity: 1, delay: .8});
+      gsap.fromTo('.menu__list a,.menu__list .menu__num', {yPercent: 110}, {yPercent: 0, duration: .9, ease: 'expo.out', stagger: .07, delay: .35});
+      gsap.fromTo('.menu__close', {opacity: 0}, {opacity: 1, delay: .8});
     } else {
       lockScroll(false);
       gsap.to(menu, {clipPath: 'inset(0 0 100% 0)', duration: .7, ease: 'expo.inOut', onComplete: () => menu.hidden = true});
     }
   }
   menuBtn.addEventListener('click', () => toggleMenu(menu.hidden));
+  menuCloseLabel?.addEventListener('click', () => toggleMenu(false));
 
   /* ---------- SPLIT TEXT REVEALS (section headings) ---------- */
   $$('.split').forEach(h => {
