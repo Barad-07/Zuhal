@@ -18,7 +18,7 @@
    بدون img يُستخدم رسم تجريدي تلقائيًا.
    ========================================================================== */
 const works = [
-  {featured:true, ar:{t:'موقع براد', r:'تصميم وبناء مواقع', client:'براد', d:'موقع إلكتروني لوكالة براد للتسويق.'},
+  {featured:true, ar:{t:'موقع برد', r:'تصميم وبناء مواقع', client:'براد', d:'موقع إلكتروني لوكالة براد للتسويق.'},
    t:'Barad Site', y:'2024', r:'Web design & build', client:'Barad', stack:'WordPress, Elementor, GSAP',
    d:'A website for Barad Marketing Agency.',
    img:'images/BaradImg/Barad-Site.png',
